@@ -1,59 +1,74 @@
-# KaiBoard Autocorrect Language Packs
+# kAIboard language data
 
-Offline autocorrect dictionaries for KaiBoard multilingual keyboard.
+Data files that the Android keyboard app **kAIboard** (package `com.alessandro.kaiboard`) downloads on demand.
+The app takes them from the release
+[`v1.1`](https://github.com/AlessandroF78/kaiboard-dictionaries/releases/tag/v1.1) of this repository.
 
-## Supported Languages
+## N-gram models (13 languages)
 
-| Language | Code | Dictionary Size |
-|----------|------|----------------|
-| Italian | it_IT | ~340 KB |
-| German | de_DE | ~1.03 MB |
-| Greek | el_GR | ~5.46 MB |
-| English (US) | en_US | ~182 KB |
-| Spanish | es_ES | ~230 KB |
-| French | fr_FR | ~328 KB |
-| Georgian | ka_GE | ~539 KB |
-| Dutch | nl_NL | ~1.9 MB |
-| Polish | pl_PL | ~4.7 MB |
-| Portuguese | pt_PT | ~1.54 MB |
-| Turkish | tr_TR | ~37.5 MB |
-| Russian | ru_RU | ~595 KB |
-| Ukrainian | uk_UA | ~1.83 MB |
+One file per language, used for word prediction:
 
-## Dictionary Format
+| File | Language | Size (bytes) |
+|---|---|---|
+| `de.bin.gz` | German | 63847978 |
+| `el.bin.gz` | Greek | 3883716 |
+| `en.bin.gz` | English | 93695947 |
+| `es.bin.gz` | Spanish | 36038498 |
+| `fr.bin.gz` | French | 47224797 |
+| `it.bin.gz` | Italian | 40938132 |
+| `ka.bin.gz` | Georgian | 746787 |
+| `nl.bin.gz` | Dutch | 15079846 |
+| `pl.bin.gz` | Polish | 12378268 |
+| `pt.bin.gz` | Portuguese | 37008739 |
+| `ru.bin.gz` | Russian | 70104334 |
+| `tr.bin.gz` | Turkish | 49856283 |
+| `uk.bin.gz` | Ukrainian | 12113143 |
 
-All dictionaries use the **Hunspell** format:
-- `.dic` file: word list
-- `.aff` file: affix rules
+- Format: KenLM binary model (3-gram), compressed with gzip.
+- Built by the developer of kAIboard with [KenLM](https://github.com/kpu/kenlm) from sentences of the
+  [Tatoeba](https://tatoeba.org) corpus.
+- Licence of the sentences: Creative Commons Attribution 2.0 France (CC BY 2.0 FR); part of them are CC0.
 
-Each language pack is distributed as a ZIP file containing both files.
+## Chinese Pinyin data
 
-## Download
+| File | Size (bytes) |
+|---|---|
+| `sc.dict.gz` | 4467329 |
+| `zh_CN.lm.gz` | 20712707 |
 
-Download individual language packs from the [Releases](https://github.com/AlessandroF78/kaiboard-dictionaries/releases) page.
+They are the files `libime/data/sc.dict` and `libime/data/zh_CN.lm` of
+https://github.com/fcitx5-android/prebuilt (commit `0bb1f2684837ec0b2e56514e3ec7e58270bcd900`), unchanged,
+compressed with gzip. They are licensed under the GNU Lesser General Public License, version 2.1 or later, as
+part of libime.
 
-Direct download links are available in the [`version.json`](version.json) file.
+Their source form is attached to the same release:
 
-## Usage in KaiBoard
+- `dict-20260430.tar.zst` - dictionary text
+- `lm_sc.arpa-20250113.tar.zst` - language model text
+- `LGPL-2.1.txt` - the licence text
+- `SHA256SUMS.txt` - checksums of the three files above
 
-KaiBoard automatically downloads the required language pack when you switch keyboard layout or when a dictionary is needed for autocorrection.
+How the data files are built from the source form, and the source code of libime, are in
+https://github.com/AlessandroF78/kaiboard-lgpl-sources (`zh-data/README.md`). On request to
+**support@kaiboard.eu** the same material is sent, at no more than the cost of sending it; this offer is valid
+for three years from the day you received the app.
 
-The app checks the `version.json` file to get the latest dictionary URLs and downloads them on demand.
+## Spelling dictionaries
 
-## Version Control
+The Hunspell spelling dictionaries of the app are shipped inside the app. They are not distributed from this
+repository. Their sources and licences are listed in the app, in the open-source licences screen of the
+settings.
 
-- Current version: **1.1**
-- Release date: 2026-02-11
-- Check [`version.json`](version.json) for programmatic access to version information
+## Files in the repository itself
 
-## License
+- `sc.dict.gz`, `zh_CN.lm.gz` - the same two files as in the release.
+- `version.json` - an older list of dictionary packages. It is not read by the app (checked at app version
+  code 140) and the download links in it are not valid.
 
-Dictionaries are sourced from:
-- LibreOffice Dictionaries (MPL 2.0 / LGPL)
-- Mozilla Firefox Language Tools
+## Trademark
 
-Each dictionary maintains its original license. See individual dictionary sources for specific licensing information.
+"kAIboard" is a registered trademark of the developer. This repository gives no right to use it.
 
-## Source
+## Contact
 
-All dictionaries were extracted and processed from LibreOffice 2025 language packs, ensuring high quality and up-to-date word lists.
+Alessandro Faedda, Hamburg, Germany - support@kaiboard.eu - https://kaiboard.eu
